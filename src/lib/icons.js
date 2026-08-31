@@ -57,4 +57,6 @@ export const ICONS = {
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   home: '<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',
   download: '<path d="M12 3v12M8 11l4 4 4-4M5 21h14"/>',
+  sound:
+    '<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/>',
 };
