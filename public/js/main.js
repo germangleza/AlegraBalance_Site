@@ -175,4 +175,53 @@
       });
     }
   });
+  // ---------------------- Video de presentación -------------------------
+  // Se reproduce en silencio al entrar al viewport y se pausa al salir.
+  // El botón activa el sonido (reinicia la primera vez para oírlo completo).
+  (function () {
+    var card = document.querySelector("[data-video-card]");
+    if (!card) return;
+    var video = card.querySelector("video");
+    var btn = card.querySelector("[data-video-sound]");
+    if (!video) return;
+    var unmuted = false;
+    function tryPlay() {
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    if ("IntersectionObserver" in window) {
+      var vio = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) tryPlay();
+            else video.pause();
+          });
+        },
+        { threshold: 0.35 }
+      );
+      vio.observe(card);
+    } else {
+      tryPlay();
+    }
+    if (btn) {
+      btn.addEventListener("click", function () {
+        var label = btn.querySelector("span");
+        if (video.muted) {
+          video.muted = false;
+          if (!unmuted) {
+            video.currentTime = 0;
+            unmuted = true;
+          }
+          tryPlay();
+          if (label) label.textContent = "Silenciar";
+          btn.setAttribute("aria-label", "Silenciar");
+          track("video_unmute", {});
+        } else {
+          video.muted = true;
+          if (label) label.textContent = "Escuchar a la doctora";
+          btn.setAttribute("aria-label", "Activar sonido");
+        }
+      });
+    }
+  })();
 })();

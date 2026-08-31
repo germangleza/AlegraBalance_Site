@@ -155,6 +155,25 @@ const body = `
   </div>
 </section>
 
+<section class="section">
+  <div class="container">
+    <div class="video-feature">
+      <div class="video-card reveal" data-video-card>
+        <video muted playsinline preload="none" poster="/assets/videos/dra-presentacion-poster.jpg" aria-label="La Dra. María de Jesús Vázquez García explica qué es una alergia y cómo afecta la calidad de vida">
+          <source src="/assets/videos/dra-presentacion.mp4" type="video/mp4">
+        </video>
+        <button class="video-card__sound" type="button" aria-label="Activar sonido" data-video-sound>${C.icon("sound")}<span>Escuchar a la doctora</span></button>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Conoce a la doctora</span>
+        <h2>Menos síntomas, mejor calidad de vida</h2>
+        <p>En un minuto, la Dra. María de Jesús Vázquez García explica qué es una alergia, cómo puede afectar tu día a día y por qué su objetivo es un tratamiento personalizado que te ayude a recuperar bienestar.</p>
+        <div class="btn-row" style="margin-top:1.5rem">${C.scheduleBtn({ loc: "video-doctora" })}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section bg-papel">
   <div class="container">
     <div class="section-head center">
@@ -379,6 +398,19 @@ module.exports = {
   description:
     "Atención especializada para niños y adultos con rinitis, asma, dermatitis, urticaria y otras alergias. Agenda una consulta en Roma Norte, CDMX.",
   jsonLd: [
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      name: "¿Qué es una alergia y cómo afecta tu calidad de vida?",
+      description:
+        "La Dra. María de Jesús Vázquez García, alergóloga e inmunóloga pediatra, explica qué es una alergia, cómo puede afectar la calidad de vida y su enfoque de tratamiento personalizado en Alergia Balance Center.",
+      thumbnailUrl: site.baseUrl + "/assets/videos/dra-presentacion-poster.jpg",
+      contentUrl: site.baseUrl + "/assets/videos/dra-presentacion.mp4",
+      uploadDate: "2026-08-27",
+      duration: "PT1M1S",
+      inLanguage: "es-MX",
+      publisher: { "@id": site.baseUrl + "/#clinica" },
+    },
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
