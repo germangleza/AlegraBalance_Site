@@ -2057,6 +2057,36 @@ strong {
   }
 }
 
+/* Síntomas: video a la izquierda y tarjetas 2x2 a la derecha (desktop);
+   en móvil el video va primero y las tarjetas después. */
+.symptoms-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) 1fr;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+  margin-top: 2.5rem;
+}
+.symptoms-layout__cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s3);
+}
+@media (max-width: 860px) {
+  .symptoms-layout {
+    grid-template-columns: 1fr;
+  }
+  .symptoms-layout .video-card {
+    width: 100%;
+    max-width: 320px;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 560px) {
+  .symptoms-layout__cards {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* --------------------------- Skip link ------------------------------ */
 
 .skip-link {

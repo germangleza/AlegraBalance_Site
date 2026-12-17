@@ -175,53 +175,66 @@
       });
     }
   });
-  // ---------------------- Video de presentación -------------------------
-  // Se reproduce en silencio al entrar al viewport y se pausa al salir.
-  // El botón activa el sonido (reinicia la primera vez para oírlo completo).
+  // --------------------------- Videos de la doctora ---------------------
+  // Cada video se reproduce en silencio al entrar al viewport y se pausa al
+  // salir. El botón activa el sonido (reinicia la primera vez para oírlo
+  // completo) y silencia cualquier otro video que estuviera sonando.
   (function () {
-    var card = document.querySelector("[data-video-card]");
-    if (!card) return;
-    var video = card.querySelector("video");
-    var btn = card.querySelector("[data-video-sound]");
-    if (!video) return;
-    var unmuted = false;
-    function tryPlay() {
+    var cards = Array.prototype.slice.call(document.querySelectorAll("[data-video-card]"));
+    if (!cards.length) return;
+    var players = [];
+
+    function tryPlay(video) {
       var p = video.play();
       if (p && p.catch) p.catch(function () {});
     }
+    function setMuted(player, muted) {
+      player.video.muted = muted;
+      if (!player.btn) return;
+      var label = player.btn.querySelector("span");
+      if (label) label.textContent = muted ? "Escuchar a la doctora" : "Silenciar";
+      player.btn.setAttribute("aria-label", muted ? "Activar sonido" : "Silenciar");
+    }
+
+    cards.forEach(function (card) {
+      var video = card.querySelector("video");
+      if (!video) return;
+      var player = { card: card, video: video, btn: card.querySelector("[data-video-sound]"), unmuted: false };
+      players.push(player);
+      if (!player.btn) return;
+      player.btn.addEventListener("click", function () {
+        if (video.muted) {
+          players.forEach(function (other) {
+            if (other !== player && !other.video.muted) setMuted(other, true);
+          });
+          setMuted(player, false);
+          if (!player.unmuted) {
+            video.currentTime = 0;
+            player.unmuted = true;
+          }
+          tryPlay(video);
+          track("video_unmute", { video: (video.currentSrc || "").split("/").pop() });
+        } else {
+          setMuted(player, true);
+        }
+      });
+    });
+
     if ("IntersectionObserver" in window) {
       var vio = new IntersectionObserver(
         function (entries) {
           entries.forEach(function (e) {
-            if (e.isIntersecting) tryPlay();
-            else video.pause();
+            var v = e.target.querySelector("video");
+            if (!v) return;
+            if (e.isIntersecting) tryPlay(v);
+            else v.pause();
           });
         },
         { threshold: 0.35 }
       );
-      vio.observe(card);
+      players.forEach(function (pl) { vio.observe(pl.card); });
     } else {
-      tryPlay();
-    }
-    if (btn) {
-      btn.addEventListener("click", function () {
-        var label = btn.querySelector("span");
-        if (video.muted) {
-          video.muted = false;
-          if (!unmuted) {
-            video.currentTime = 0;
-            unmuted = true;
-          }
-          tryPlay();
-          if (label) label.textContent = "Silenciar";
-          btn.setAttribute("aria-label", "Silenciar");
-          track("video_unmute", {});
-        } else {
-          video.muted = true;
-          if (label) label.textContent = "Escuchar a la doctora";
-          btn.setAttribute("aria-label", "Activar sonido");
-        }
-      });
+      players.forEach(function (pl) { tryPlay(pl.video); });
     }
   })();
 })();
