@@ -181,8 +181,16 @@ const body = `
       <h2>¿Presentas alguno de estos síntomas?</h2>
       <p>Una valoración especializada ayuda a identificar lo que desencadena la alergia y definir el manejo adecuado para cada paciente.</p>
     </div>
-    <div class="grid grid-4" style="margin-top:2.5rem">
-      ${symptomCards.map(card).join("")}
+    <div class="symptoms-layout">
+      <div class="video-card reveal" data-video-card>
+        <video muted playsinline preload="none" poster="/assets/videos/dra-sintomas-poster.jpg" aria-label="La Dra. María de Jesús Vázquez García explica cómo la dermatitis atópica puede afectar el descanso y la vida diaria, y las opciones de tratamiento de alta especialidad">
+          <source src="/assets/videos/dra-sintomas.mp4" type="video/mp4">
+        </video>
+        <button class="video-card__sound" type="button" aria-label="Activar sonido" data-video-sound>${C.icon("sound")}<span>Escuchar a la doctora</span></button>
+      </div>
+      <div class="symptoms-layout__cards">
+        ${symptomCards.map(card).join("")}
+      </div>
     </div>
     <div class="callout reveal" style="margin-top:2rem">
       <h3>¿No sabes si es alergia u otra cosa?</h3>
@@ -398,6 +406,19 @@ module.exports = {
   description:
     "Atención especializada para niños y adultos con rinitis, asma, dermatitis, urticaria y otras alergias. Agenda una consulta en Roma Norte, CDMX.",
   jsonLd: [
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      name: "Dermatitis atópica: cómo afecta tu descanso y qué opciones de tratamiento existen",
+      description:
+        "La Dra. María de Jesús Vázquez García, alergóloga e inmunóloga pediatra, explica cómo la dermatitis atópica puede afectar el sueño y la vida diaria, y las opciones de tratamiento de alta especialidad más allá de cremas y esteroides.",
+      thumbnailUrl: site.baseUrl + "/assets/videos/dra-sintomas-poster.jpg",
+      contentUrl: site.baseUrl + "/assets/videos/dra-sintomas.mp4",
+      uploadDate: "2026-12-14",
+      duration: "PT1M",
+      inLanguage: "es-MX",
+      publisher: { "@id": site.baseUrl + "/#clinica" },
+    },
     {
       "@context": "https://schema.org",
       "@type": "VideoObject",
