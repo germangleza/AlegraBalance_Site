@@ -374,7 +374,16 @@ ${C.ctaBand(
       <h2>Aprende más sobre alergias e inmunología</h2>
       <p>Contenido educativo para comprender mejor los síntomas, los posibles desencadenantes y la importancia de recibir una valoración especializada.</p>
     </div>
-    <div class="grid grid-2" style="margin-top:2.5rem">
+    <div class="grid grid-3" style="margin-top:2.5rem">
+      <article class="blog-card reveal">
+        <div class="blog-card__media">${C.media("Ilustración navideña de un micrófono junto a unos pulmones: El podcast", null, "/assets/images/blog/asma-navidad.jpg")}</div>
+        <div class="blog-card__body">
+          <span class="tag">El podcast</span>
+          <h3>¡Respira la Navidad! Asma, ciencia y bienestar en estas fiestas</h3>
+          <p>Decoración, frío, virus, comidas y viajes: recomendaciones de la doctora para prevenir crisis de asma en estas fiestas.</p>
+          ${C.ghostLink("/asma-en-navidad/", "Leer artículo")}
+        </div>
+      </article>
       <article class="blog-card reveal">
         <div class="blog-card__media">${C.media("Alergias y calidad de vida", null, "/assets/images/blog/alergias-calidad-de-vida.jpg")}</div>
         <div class="blog-card__body">
