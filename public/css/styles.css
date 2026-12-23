@@ -1486,6 +1486,10 @@ strong {
   font-size: var(--t-h2);
   margin: 0 auto var(--s2);
 }
+.article .cta-band p {
+  color: #b7c1e0;
+  margin: 0 auto var(--s3);
+}
 .article h3 {
   font-size: 1.15rem;
   margin: 1.4rem 0 0.5rem;

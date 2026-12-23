@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import ArticleBody from "../components/ArticleBody.astro";
 import { articulos } from "../data/articulos.js";
 import { articleJsonLd } from "../lib/articleSchema.js";
+import { site } from "../../site.config.js";
 export function getStaticPaths() {
   return articulos.map((a) => ({
     params: { articulo: a.slug.replace(/^\/|\/$/g, "") },
@@ -16,6 +17,6 @@ const bc = [
   { label: a.crumb, href: a.slug },
 ];
 ---
-<Layout slug={a.slug} active="/blog/" title={a.title} description={a.description} breadcrumbs={bc} jsonLd={articleJsonLd(a)} ogType="article">
+<Layout slug={a.slug} active="/blog/" title={a.title} description={a.description} breadcrumbs={bc} jsonLd={articleJsonLd(a)} ogType="article" ogImage={a.shareImage && a.img ? site.baseUrl + a.img : undefined}>
   <ArticleBody a={a} />
 </Layout>

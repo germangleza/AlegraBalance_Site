@@ -168,4 +168,69 @@ const article2 = articlePage({
   `,
 });
 
-export const articulos = [article1, article2];
+/* ---------------------- Artículo 3 · El podcast ----------------------- */
+const article3 = articlePage({
+  slug: "/asma-en-navidad/",
+  crumb: "Asma en Navidad",
+  series: "El podcast",
+  category: "Asma",
+  keywords: "asma, asma en Navidad, asma en vacaciones, asma y alergia",
+  title: "Asma en Navidad: cómo prevenir crisis en las fiestas | Alergia Balance",
+  description:
+    "Recomendaciones de la Dra. María de Jesús Vázquez García para cuidar el asma en Navidad: decoración, frío, virus, comidas, viajes y plan de acción ante una crisis.",
+  h1: "¡Respira la Navidad! Asma, ciencia y bienestar en estas fiestas",
+  img: "/assets/images/blog/asma-navidad.jpg",
+  imgAlt: "Ilustración navideña de un micrófono junto a unos pulmones, esferas y ramas de pino: El podcast de la Dra. María de Jesús Vázquez García",
+  shareImage: true,
+  published: "23 de diciembre de 2026",
+  publishedIso: "2026-12-23",
+  updated: "23 de diciembre de 2026",
+  updatedIso: "2026-12-23",
+  ctaH: "¿Tu asma aún no está controlada?",
+  ctaText: "Si tienes crisis frecuentes, agenda una valoración para lograr el control y disfrutar las fiestas sin miedo.",
+  body: `
+    <p>Llegó Navidad, tiempo de fiestas, reuniones, vacaciones, regalos y comida, acompañada de frío, lluvia y varios virus importantes que quieren ser partícipes de estas fiestas.</p>
+    <p>Sabemos que quienes padecemos <a href="/padecimientos/asma/">asma</a> no controlada tenemos la característica de hacer hiperreacciones bronquiales provocadas por el frío, por cambios bruscos de temperatura, por polvo, por contaminantes, por alergias y por emociones fuertes. Por todo lo anterior, en esta época debemos ser particularmente cuidadosos y tener claro cómo prevenir las crisis asmáticas.</p>
+
+    <h2>Empecemos desde casa</h2>
+    <p>Iniciamos con la decoración que hace de esta festividad una época colorida, luminosa, sabrosa y cálida:</p>
+
+    <h3>A) Decoración y aire en casa</h3>
+    <ul>
+      <li><strong>Limpia los adornos antes de sacarlos:</strong> las cajas guardadas acumulan polvo, ácaros y moho. Ábrelas en un lugar ventilado, limpia las piezas con un paño húmedo y considera usar cubrebocas al desempolvar.</li>
+      <li><strong>Ojo con árboles y plantas:</strong> si notas síntomas con árboles naturales o plantas de temporada, opta por uno artificial bien limpio y mantén los espacios ventilados.</li>
+      <li><strong>Evita humos y fragancias fuertes:</strong> chimeneas, pirotecnia, cigarro, velas aromáticas, ambientadores y nieve artificial irritan las vías respiratorias. Prefiere velas sin aroma o luces LED o de pilas.</li>
+    </ul>
+
+    <h3>B) Frío, infecciones y reuniones</h3>
+    <ul>
+      <li><strong>Protégete del aire frío y seco:</strong> en las mañanas y noches frías —como las habituales en invierno— cúbrete nariz y boca con una bufanda o cubrebocas para entibiar el aire antes de respirarlo.</li>
+      <li><strong>Cuida el contagio de virus:</strong> las infecciones respiratorias son un disparador frecuente en estas fechas. Es recomendable la vacunación cada año contra influenza y COVID. Lávate las manos con frecuencia y, ante los primeros síntomas de moco abundante, estornudos, dolor de garganta o fiebre, acude con tu médico.</li>
+      <li><strong>Atención con comidas y bebidas:</strong> si tienes <a href="/padecimientos/alergias-alimentarias/">alergias alimentarias</a> o sensibilidad a ciertos ingredientes o a sulfitos y conservadores, avisa con anticipación o lleva opciones seguras a las reuniones, y mantente bien hidratado. Es muy frecuente que haya cacahuate, nuez y colorantes mezclados: no te dé vergüenza y pregunta qué contienen las bebidas o los alimentos antes de consumirlos.</li>
+      <li><strong>Reuniones con amigos y familiares enfermos:</strong> intenta no asistir cuando las reuniones sean en lugares cerrados o poco ventilados, o cuando sepas que hay personas enfermas de gripa, tos o fiebre.</li>
+      <li><strong>Evita estar cerca de los fuegos artificiales:</strong> contienen irritantes tan fuertes que pueden causar broncoespasmos importantes.</li>
+    </ul>
+
+    <h3>C) Viajes</h3>
+    <ul>
+      <li>Por carretera: trata de mantener una temperatura neutra (21 a 23 grados centígrados) y, si es posible, evita el aire acondicionado.</li>
+      <li>Por avión: en el avión o en salas cerradas es preferible usar cubrebocas para evitar contagios.</li>
+      <li>Si vas a visitar lugares muy fríos o con nieve, acostúmbrate a llevar un termo con té calientito para mantener tu vía aérea tibia.</li>
+      <li>Si tu destino es la playa, disfruta el mar y las albercas siempre con una toalla grande cerca de tu salida del mar o de la alberca para proteger tu pecho y espalda. En la habitación, si el aire acondicionado está colocado cerca del techo, procura que no esté muy frío y elige la cama más cercana al aparato: casi siempre el aire es más frío en las camas más lejanas. Si el aparato es de piso, aquí sí elige la cama más alejada.</li>
+    </ul>
+
+    <h2>Medicación y plan de acción</h2>
+    <ul>
+      <li><strong>1. No dejes tu tratamiento de control:</strong> sigue usando tu inhalador de mantenimiento tal como te lo indicó tu médico y revisa que tengas suficiente medicamento para las fiestas.</li>
+      <li><strong>2. Ten claro tu plan de acción y el teléfono de tu médico tratante a la mano:</strong> si en algún momento notas opresión en el pecho, sibilancias, falta de aire, o tos al caminar rápido, al subir escaleras o en accesos, usa dos disparos de tu rescatador (salbutamol o salbutamol con ipratropio; la beclometasona no es un rescatador) y espera 20 minutos para evaluar si hay mejoría. Si notas que no mejora o se agrega algún otro síntoma, como flema o ruidos audibles, <em>comunícate inmediatamente con tu médico</em>: te orientará sobre qué hacer y si es necesario que te revisen en urgencias.</li>
+      <li><strong>3.</strong> Lleva siempre contigo tu inhalador de rescate (salbutamol o salbutamol con ipratropio) y verifica que no esté caduco.</li>
+    </ul>
+
+    <h2>Recomendación</h2>
+    <p>Les sugiero tener especial cuidado cuando el clima es húmedo y frío. Antes de ir a la escuela o salir de casa, y aunque tu asma esté controlada, te pido que uses tu rescatador, 2 disparos, como protección (pregunta a tu médico qué rescatador es el adecuado para ti). Esto con el fin de prevenir los cambios bruscos de temperatura y las posibles hiperreacciones al respirar el aire frío.</p>
+    <p>Si tu asma está controlada, es poco probable que tengas broncoespasmo por el frío; pero si aún no está controlada y tienes crisis frecuentes, o más de 3 al año, ¿qué esperas? Hoy es buen momento para acudir con tu médico y recibir apoyo para lograr el control total.</p>
+    <p style="text-align:center"><strong>¡Disfruta sin miedo tus fiestas y a tu familia, y VIVE BONITO!</strong></p>
+  `,
+});
+
+export const articulos = [article3, article1, article2];

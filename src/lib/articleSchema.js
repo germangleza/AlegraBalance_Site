@@ -13,6 +13,10 @@ export function articleJsonLd(a) {
       reviewedBy: { "@type": "Person", name: site.doctor.name },
       publisher: { "@type": "MedicalClinic", name: site.brand.name },
       ...(a.img ? { image: site.baseUrl + a.img } : {}),
+      ...(a.series
+        ? { isPartOf: { "@type": "CreativeWorkSeries", name: a.series, author: { "@type": "Person", name: site.doctor.name } } }
+        : {}),
+      ...(a.keywords ? { keywords: a.keywords } : {}),
       mainEntityOfPage: site.baseUrl + a.slug,
     },
   ];
