@@ -7,6 +7,16 @@ const bc = [
 
 const posts = [
   {
+    href: "/asma-en-navidad/",
+    tag: "El podcast",
+    date: "23 de diciembre de 2026",
+    dateIso: "2026-12-23",
+    h: "¡Respira la Navidad! Asma, ciencia y bienestar en estas fiestas",
+    img: "/assets/images/blog/asma-navidad.jpg",
+    excerpt:
+      "Decoración, frío, virus, comidas y viajes: recomendaciones de la doctora para prevenir crisis de asma en estas fiestas y qué hacer si aparecen síntomas.",
+  },
+  {
     href: "/alergias-y-calidad-de-vida/",
     tag: "Alergias y bienestar",
     date: "11 de mayo de 2026",
